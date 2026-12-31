@@ -4,10 +4,12 @@
   const toastEl = document.getElementById("toastContainer");
 
   const ui = {
-    view: "home", // home | stock | location | order | poster | list | admin
+    view: "home", // home | licence | pharmacists | stock | location | order | poster | list | admin
     selectedCategory: "All",
     searchQuery: "",
     stockSearch: "",
+    stockAvail: "all",
+    stockSort: "name",
     idCardFlipped: false,
     feedbackOpen: false,
     basket: [],
@@ -56,7 +58,7 @@
           <div class="demo-controls">
             <div class="demo-group">
               <span class="demo-group-label">${tx.design}</span>
-              ${["modern", "signboard", "shelf"]
+              ${["official", "modern", "signboard", "shelf"]
                 .map(
                   (d) => `<button type="button" class="preset-btn ${state.design === d ? "active" : ""}" data-design="${d}" style="text-transform:capitalize;">${d}</button>`
                 )
@@ -86,6 +88,37 @@
   function renderHeader(store) {
     const tx = t();
     const name = state.lang === "hi" ? store.nameHi || store.nameEn : store.nameEn;
+    if (state.design === "official") {
+      const plusSvg = (MS.ICONS.plus || MS.ICONS.capsule).svg;
+      return `
+        <div class="utility-bar no-print">
+          <div class="utility-bar-inner">
+            <a class="utility-call" href="tel:${MS.esc(store.phone)}">
+              ${MS.OFF_ICONS ? MS.OFF_ICONS.phone : ""} Call ${MS.esc(store.phone)}
+            </a>
+            <div class="utility-actions">
+              <button type="button" class="utility-btn" id="langToggleBtn">${tx.langToggle}</button>
+              <button type="button" class="utility-btn" data-go="admin">${state.adminLoggedIn ? "Owner Portal" : tx.login}</button>
+            </div>
+          </div>
+        </div>
+        <header class="official-header no-print">
+          <div class="official-header-inner">
+            <div class="official-brand" data-go="home">
+              <div class="official-logo-sq">${plusSvg}</div>
+              <span class="official-brand-text">${MS.esc(name)}</span>
+            </div>
+            <nav class="official-nav">
+              <button type="button" class="official-nav-link ${ui.view === "home" ? "active" : ""}" data-go="home">${state.lang === "hi" ? "होम" : "Home"}</button>
+              <button type="button" class="official-nav-link ${ui.view === "licence" ? "active" : ""}" data-go="licence">${state.lang === "hi" ? "लाइसेंस विवरण" : "License Details"}</button>
+              <button type="button" class="official-nav-link ${ui.view === "pharmacists" ? "active" : ""}" data-go="pharmacists">${state.lang === "hi" ? "पंजीकृत फार्मासिस्ट" : "Registered Pharmacists"}</button>
+              <button type="button" class="official-nav-link ${ui.view === "stock" ? "active" : ""}" data-go="stock">${state.lang === "hi" ? "दवाइयां" : "Medicines"}</button>
+              <button type="button" class="official-nav-link ${ui.view === "location" ? "active" : ""}" data-go="location">${state.lang === "hi" ? "संपर्क" : "Contact"}</button>
+            </nav>
+          </div>
+        </header>
+      `;
+    }
     const icon = (MS.ICONS[store.logoIcon] || MS.ICONS.capsule).svg;
     return `
       <header class="site-header no-print">
@@ -110,6 +143,47 @@
 
   function renderFooter(store) {
     const tx = t();
+    if (state.design === "official") {
+      const plusSvg = (MS.ICONS.plus || MS.ICONS.capsule).svg;
+      return `
+        <footer class="official-footer no-print">
+          <div class="official-footer-grid">
+            <div>
+              <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.75rem;">
+                <div class="official-logo-sq" style="background:#fff; color:var(--primary); width:30px; height:30px;">${plusSvg}</div>
+                <strong style="color:#fff; font-size:0.98rem;">${MS.esc(store.nameEn)}</strong>
+              </div>
+              <p>${state.lang === "hi" ? "सुरक्षित दवाओं और पारदर्शी जानकारी के लिए प्रतिबद्ध एक लाइसेंस प्राप्त फार्मेसी।" : "A licensed pharmacy committed to safe medicines and transparent information."}</p>
+            </div>
+            <div>
+              <h5>${state.lang === "hi" ? "त्वरित लिंक" : "Quick links"}</h5>
+              <button type="button" data-go="home">${state.lang === "hi" ? "होम" : "Home"}</button>
+              <button type="button" data-go="licence">${state.lang === "hi" ? "लाइसेंस विवरण" : "License Details"}</button>
+              <button type="button" data-go="pharmacists">${state.lang === "hi" ? "पंजीकृत फार्मासिस्ट" : "Registered Pharmacists"}</button>
+              <button type="button" data-go="stock">${state.lang === "hi" ? "दवाइयां" : "Medicines"}</button>
+              <button type="button" data-go="location">${state.lang === "hi" ? "संपर्क" : "Contact"}</button>
+            </div>
+            <div>
+              <h5>${state.lang === "hi" ? "लाइसेंस जानकारी" : "License Information"}</h5>
+              <p style="color:#94a3b8; font-size:0.72rem; margin-bottom:0.1rem;">${state.lang === "hi" ? "लाइसेंस नंबर" : "License No."}</p>
+              <p style="color:#fff; font-weight:700; margin-bottom:0.45rem;">${MS.esc(store.licence.form20)}</p>
+              <button type="button" data-go="licence">${state.lang === "hi" ? "लाइसेंस विवरण देखें" : "View license details"} &rarr;</button>
+              <button type="button" data-go="pharmacists">${state.lang === "hi" ? "फार्मासिस्ट जानकारी" : "Pharmacist information"} &rarr;</button>
+            </div>
+            <div>
+              <h5>${state.lang === "hi" ? "संपर्क" : "Contact"}</h5>
+              <p>${MS.esc(store.address)}</p>
+              <a href="tel:${MS.esc(store.phone)}" style="margin-top:0.35rem; color:#fff;">${MS.esc(store.phone)}</a>
+              <p style="margin-top:0.15rem;">${MS.esc(store.email || "contact@pharmacy-demo.in")}</p>
+            </div>
+          </div>
+          <div class="official-footer-bottom">
+            <span>Information displayed on this website is maintained by the pharmacy for public transparency and UP FSDA verification.</span>
+            <span>${MS.esc(store.nameEn)} &middot; ${MS.formatShortDate(store.lastChecked)}</span>
+          </div>
+        </footer>
+      `;
+    }
     return `
       <footer class="site-footer no-print">
         <div class="footer-inner">
@@ -192,6 +266,8 @@
       selectedCategory: ui.selectedCategory,
       searchQuery: ui.searchQuery,
       stockSearch: ui.stockSearch,
+      stockAvail: ui.stockAvail,
+      stockSort: ui.stockSort,
       idCardFlipped: ui.idCardFlipped,
       feedbackOpen: ui.feedbackOpen,
       adminTab: ui.adminTab,
@@ -199,10 +275,13 @@
       ordersFilter: ui.ordersFilter
     };
 
+    const isOfficial = state.design === "official";
     let mainHtml = "";
-    if (ui.view === "home") mainHtml = MS.renderHomeView(ctx);
-    else if (ui.view === "stock") mainHtml = MS.renderStockView(ctx);
-    else if (ui.view === "location") mainHtml = MS.renderLocationView(ctx);
+    if (ui.view === "home") mainHtml = isOfficial ? MS.renderOfficialHome(ctx) : MS.renderHomeView(ctx);
+    else if (ui.view === "licence") mainHtml = MS.renderOfficialLicenseView(ctx);
+    else if (ui.view === "pharmacists") mainHtml = MS.renderOfficialPharmacistsView(ctx);
+    else if (ui.view === "stock") mainHtml = isOfficial ? MS.renderOfficialStockView(ctx) : MS.renderStockView(ctx);
+    else if (ui.view === "location") mainHtml = isOfficial ? MS.renderOfficialContactSection(store, state.lang, true) : MS.renderLocationView(ctx);
     else if (ui.view === "order") mainHtml = MS.renderOrderView(ctx);
     else if (ui.view === "poster") mainHtml = MS.renderPosterView(ctx);
     else if (ui.view === "list") mainHtml = MS.renderPrintListView(ctx);
@@ -343,7 +422,7 @@
       }
     }
 
-    // Stock page search
+    // Stock page search + Official table filters
     const stockSearchEl = document.getElementById("stockPageSearch");
     if (stockSearchEl) {
       stockSearchEl.addEventListener("input", (e) => {
@@ -352,6 +431,28 @@
         render();
         const next = document.getElementById("stockPageSearch");
         if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+      });
+    }
+    const stockAvailEl = document.getElementById("stockAvailFilter");
+    if (stockAvailEl) {
+      stockAvailEl.addEventListener("change", (e) => {
+        ui.stockAvail = e.target.value;
+        render();
+      });
+    }
+    const stockSortEl = document.getElementById("stockSortSelect");
+    if (stockSortEl) {
+      stockSortEl.addEventListener("change", (e) => {
+        ui.stockSort = e.target.value;
+        render();
+      });
+    }
+    const stockApplyEl = document.getElementById("stockSearchApplyBtn");
+    if (stockApplyEl) {
+      stockApplyEl.addEventListener("click", () => {
+        const s = document.getElementById("stockPageSearch");
+        if (s) ui.stockSearch = s.value;
+        render();
       });
     }
 

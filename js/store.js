@@ -1,6 +1,6 @@
 window.MS = window.MS || {};
 
-const STORAGE_KEY = "ms_up_demo_v2";
+const STORAGE_KEY = "ms_up_demo_v3";
 
 MS.loadState = function () {
   try {

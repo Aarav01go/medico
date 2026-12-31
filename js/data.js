@@ -1,11 +1,11 @@
 window.MS = window.MS || {};
 
 MS.THEMES = {
-  teal: { label: "Teal", primary: "#0f766e", dark: "#06383f", mid: "#0e6e7a", light: "#ccfbf1", soft: "#f0fdfa", tint: "#f3f8f8" },
-  blue: { label: "Blue", primary: "#1d4ed8", dark: "#0f2557", mid: "#1e40af", light: "#dbeafe", soft: "#eff6ff", tint: "#f4f7fc" },
-  green: { label: "Green", primary: "#15803d", dark: "#0c3b20", mid: "#166534", light: "#dcfce7", soft: "#f0fdf4", tint: "#f3f9f5" },
-  maroon: { label: "Maroon", primary: "#9f1239", dark: "#4c0519", mid: "#881337", light: "#ffe4e6", soft: "#fff1f2", tint: "#faf4f5" },
-  orange: { label: "Orange", primary: "#c2410c", dark: "#431407", mid: "#9a3412", light: "#ffedd5", soft: "#fff7ed", tint: "#fbf6f2" }
+  blue: { label: "Royal Blue", primary: "#0f47c7", dark: "#0b3078", mid: "#1554dc", light: "#dbeafe", soft: "#eff5ff", tint: "#eef2f7" },
+  teal: { label: "Teal", primary: "#0f766e", dark: "#06383f", mid: "#0e6e7a", light: "#ccfbf1", soft: "#f0fdfa", tint: "#f1f7f7" },
+  green: { label: "Green", primary: "#156534", dark: "#0c3b20", mid: "#166534", light: "#dcfce7", soft: "#f0fdf4", tint: "#f1f7f3" },
+  maroon: { label: "Maroon", primary: "#9f1239", dark: "#4c0519", mid: "#881337", light: "#ffe4e6", soft: "#fff1f2", tint: "#f8f2f4" },
+  orange: { label: "Orange", primary: "#c2410c", dark: "#431407", mid: "#9a3412", light: "#ffedd5", soft: "#fff7ed", tint: "#f9f4f0" }
 };
 
 MS.ICONS = {
@@ -332,48 +332,74 @@ MS.createSeedState = function () {
   return {
     lang: "en",
     activeStoreKey: "retail",
-    design: "modern",
-    colour: "teal",
+    design: "official",
+    colour: "blue",
     adminLoggedIn: false,
     stores: {
       retail: {
         type: "retail",
         nameEn: "Neembagh Medical Store",
         nameHi: "नीमबाग मेडिकल स्टोर",
-        taglineEn: "Your neighbourhood pharmacy. Search by name, salt or prescription.",
-        taglineHi: "आपके पड़ोस की विश्वसनीय दवा दुकान। नाम या साल्ट से दवा खोजें।",
-        address: "Shop 12, Main Market, Hazratganj, Lucknow, UP – 226001",
+        taglineEn: "Access official pharmacy license details and information about registered pharmacists appointed at our licensed premises.",
+        taglineHi: "हमारे लाइसेंस प्राप्त मेडिकल स्टोर के आधिकारिक ड्रग लाइसेंस, पंजीकृत फार्मासिस्ट और साप्ताहिक दवा स्टॉक की जानकारी देखें।",
+        address: "Shop 12, Main Market, Hazratganj, Lucknow, Uttar Pradesh – 226001",
         landmark: "Near SBI Main Branch",
         mapUrl: "https://maps.google.com/?q=Hazratganj+Lucknow",
         phone: "+91 98765 43210",
+        email: "contact@neembaghpharmacy.in",
         whatsapp: "919876543210",
         openHour: 8,
         closeHour: 22.5,
         hoursWeekday: "8:00 AM – 10:30 PM",
         hoursSunday: "9:00 AM – 2:00 PM",
         noticeBanner: "",
-        logoIcon: "capsule",
+        logoIcon: "plus",
         heroPhoto: "",
         showQty: true,
         showMrp: true,
-        showPtrPtc: false,
+        showPtrPtc: true,
         ordersEnabled: true,
         deliveryEnabled: true,
         deliveryNote: "Within 2 km · 9 AM – 8 PM · ₹20 fee",
         services: ["delivery", "generic", "bp", "sugar", "coldchain", "refill"],
         licence: {
-          form20: "UP-LKO-20-2024-008412",
-          form21: "UP-LKO-21-2024-008413",
-          validUpto: "31 Mar 2029",
+          form20: "RLF20UP2024008412",
+          form21: "RLF21UP2024008413",
+          licenceType: "Drugs & Cosmetic License (Form 20)",
+          licenceType2: "Drugs & Cosmetic License (Form 21)",
+          issueDate: "12 Apr 2024",
+          validUpto: "11 Apr 2029",
           holderName: "Rajesh Kumar Sharma",
-          holderAddress: "42/B, Sector 8, Indira Nagar, Lucknow, UP – 226016"
+          holderAddress: "42/B, Sector 8, Indira Nagar, Lucknow, UP – 226016",
+          issuingAuthority: "Government of Uttar Pradesh, Lucknow Division, Food Safety And Drug Administration, Office Of Commissioner, Lucknow, Uttar Pradesh – 226001, India"
         },
         pharmacist: {
           name: "Anil Kumar Verma",
           qualification: "D.Pharm",
-          regNumber: "UPPC-45892",
-          photo: makeAvatarSvg("AV", "#0f766e")
+          regNumber: "REG/160223/045892",
+          authority: "Uttar Pradesh Pharmacy Council",
+          photo: makeAvatarSvg("AV", "#0f47c7")
         },
+        pharmacists: [
+          {
+            name: "Anil Kumar Verma",
+            qualification: "D.Pharm",
+            status: "Currently Appointed",
+            regNumber: "REG/160223/045892",
+            authority: "Uttar Pradesh Pharmacy Council",
+            updatedOn: daysAgo(1),
+            photo: makeAvatarSvg("AV", "#0f47c7")
+          },
+          {
+            name: "Priya Mishra",
+            qualification: "B.Pharm",
+            status: "Currently Appointed",
+            regNumber: "REG/181022/061204",
+            authority: "Uttar Pradesh Pharmacy Council",
+            updatedOn: daysAgo(1),
+            photo: makeAvatarSvg("PM", "#156534")
+          }
+        ],
         lastChecked: daysAgo(1),
         medicines: retailMedicines,
         orders: [
@@ -412,17 +438,18 @@ MS.createSeedState = function () {
         nameHi: "सिटी केयर अस्पताल फार्मेसी",
         taglineEn: "24x7 in-patient & emergency pharmacy with PTR & PTC price transparency.",
         taglineHi: "PTR व PTC मूल्य पारदर्शिता के साथ 24 घंटे अस्पताल फार्मेसी।",
-        address: "Ground Floor, City Care Hospital, Gomti Nagar, Lucknow, UP – 226010",
+        address: "Ground Floor, City Care Hospital, Gomti Nagar, Lucknow, Uttar Pradesh – 226010",
         landmark: "Opposite Emergency Gate 2",
         mapUrl: "https://maps.google.com/?q=Gomti+Nagar+Lucknow",
         phone: "+91 91234 56789",
+        email: "pharmacy@citycarehospital.in",
         whatsapp: "919123456789",
         openHour: 0,
         closeHour: 24,
         hoursWeekday: "Open 24 Hours",
         hoursSunday: "Open 24 Hours",
         noticeBanner: "PTR (Purchase Price) & PTC (Patient Price) displayed as per UP FSDA hospital pharmacy norms.",
-        logoIcon: "shield",
+        logoIcon: "plus",
         heroPhoto: "",
         showQty: true,
         showMrp: true,
@@ -432,18 +459,43 @@ MS.createSeedState = function () {
         deliveryNote: "Ward & counter pickup only",
         services: ["generic", "coldchain", "refill", "bp"],
         licence: {
-          form20: "UP-LKO-20-2023-004190",
-          form21: "UP-LKO-21-2023-004191",
+          form20: "RLF20UP2023004190",
+          form21: "RLF21UP2023004191",
+          licenceType: "Drugs & Cosmetic License (Form 20)",
+          licenceType2: "Drugs & Cosmetic License (Form 21)",
+          issueDate: "01 Oct 2023",
           validUpto: "30 Sep 2028",
           holderName: "Dr. Meenakshi Tiwari",
-          holderAddress: "Vibhuti Khand, Gomti Nagar, Lucknow, UP – 226010"
+          holderAddress: "Vibhuti Khand, Gomti Nagar, Lucknow, UP – 226010",
+          issuingAuthority: "Government of Uttar Pradesh, Lucknow Division, Food Safety And Drug Administration, Office Of Commissioner, Lucknow, Uttar Pradesh – 226001, India"
         },
         pharmacist: {
           name: "Priya Mishra",
           qualification: "B.Pharm",
-          regNumber: "UPPC-61204",
-          photo: makeAvatarSvg("PM", "#1d4ed8")
+          regNumber: "REG/190411/061204",
+          authority: "Uttar Pradesh Pharmacy Council",
+          photo: makeAvatarSvg("PM", "#0f47c7")
         },
+        pharmacists: [
+          {
+            name: "Priya Mishra",
+            qualification: "B.Pharm",
+            status: "Currently Appointed",
+            regNumber: "REG/190411/061204",
+            authority: "Uttar Pradesh Pharmacy Council",
+            updatedOn: daysAgo(1),
+            photo: makeAvatarSvg("PM", "#0f47c7")
+          },
+          {
+            name: "Rohit Srivastava",
+            qualification: "D.Pharm",
+            status: "Currently Appointed",
+            regNumber: "REG/200814/073112",
+            authority: "Uttar Pradesh Pharmacy Council",
+            updatedOn: daysAgo(1),
+            photo: makeAvatarSvg("RS", "#156534")
+          }
+        ],
         lastChecked: daysAgo(1),
         medicines: hospitalMedicines,
         orders: [],
