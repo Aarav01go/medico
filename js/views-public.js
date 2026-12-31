@@ -775,7 +775,7 @@ MS.getPharmacistsList = function (store) {
   }];
 };
 
-MS.renderOfficialLicenseCard = function (store, licNo, licType, titleLabel, lang) {
+MS.renderOfficialLicenseCard = function (store, licNo, licType, titleLabel, lang, compact) {
   const lic = store.licence;
   return `
     <div class="off-license-split">
@@ -790,45 +790,42 @@ MS.renderOfficialLicenseCard = function (store, licNo, licType, titleLabel, lang
 
       <div class="off-lic-right">
         <div class="off-meta-item">
-          <div class="off-meta-label">${MS.OFF_ICONS.bldg} ${lang === "hi" ? "फार्मेसी का नाम" : "Name of the Pharmacy"}</div>
-          <div class="off-meta-val">${MS.esc(store.nameEn)}</div>
-        </div>
-        <div class="off-meta-item">
-          <div class="off-meta-label">${MS.OFF_ICONS.doc} ${lang === "hi" ? "लाइसेंस नंबर" : "Pharmacy License Number"}</div>
+          <div class="off-meta-label">${MS.OFF_ICONS.doc} ${lang === "hi" ? "लाइसेंस नंबर" : "License Number"}</div>
           <div class="off-meta-val">${MS.esc(licNo)}</div>
         </div>
-
         <div class="off-meta-item">
-          <div class="off-meta-label">${MS.OFF_ICONS.user} ${lang === "hi" ? "लाइसेंस धारक" : "License Holder Name"}</div>
+          <div class="off-meta-label">${MS.OFF_ICONS.user} ${lang === "hi" ? "लाइसेंस धारक" : "License Holder"}</div>
           <div class="off-meta-val">${MS.esc(lic.holderName)}</div>
+        </div>
+        <div class="off-meta-item">
+          <div class="off-meta-label">${MS.OFF_ICONS.bldg} ${lang === "hi" ? "जारीकर्ता" : "Issuing Authority"}</div>
+          <div class="off-meta-val">${MS.esc(lic.issuingAuthority || "UP FSDA")}</div>
+        </div>
+        <div class="off-meta-item">
+          <div class="off-meta-label">${MS.OFF_ICONS.cal} ${lang === "hi" ? "वैधता / समाप्ति" : "Valid Until"}</div>
+          <div class="off-meta-val">${MS.esc(lic.validUpto)}</div>
+        </div>
+        ${compact ? "" : `
+        <div class="off-meta-item">
+          <div class="off-meta-label">${MS.OFF_ICONS.bldg} ${lang === "hi" ? "फार्मेसी का नाम" : "Name of the Pharmacy"}</div>
+          <div class="off-meta-val">${MS.esc(store.nameEn)}</div>
         </div>
         <div class="off-meta-item">
           <div class="off-meta-label">${MS.OFF_ICONS.pin} ${lang === "hi" ? "लाइसेंस परिसर का पता" : "Address of Licensed Premises"}</div>
           <div class="off-meta-val">${MS.esc(store.address)}</div>
         </div>
-
         <div class="off-meta-item">
           <div class="off-meta-label">${MS.OFF_ICONS.doc} ${lang === "hi" ? "लाइसेंस प्रकार" : "License Type"}</div>
           <div class="off-meta-val">${MS.esc(licType)}</div>
         </div>
         <div class="off-meta-item">
-          <div class="off-meta-label">${MS.OFF_ICONS.bldg} ${lang === "hi" ? "जारी करने वाला प्राधिकरण" : "Issuing Authority"}</div>
-          <div class="off-meta-val">${MS.esc(lic.issuingAuthority || "Government of Uttar Pradesh, Food Safety And Drug Administration")}</div>
-        </div>
-
-        <div class="off-meta-item">
           <div class="off-meta-label">${MS.OFF_ICONS.cal} ${lang === "hi" ? "जारी तिथि" : "Issue Date"}</div>
           <div class="off-meta-val">${MS.esc(lic.issueDate || "12 Apr 2024")}</div>
         </div>
         <div class="off-meta-item">
-          <div class="off-meta-label">${MS.OFF_ICONS.cal} ${lang === "hi" ? "वैधता / समाप्ति" : "License Expiry / Validity"}</div>
-          <div class="off-meta-val">${MS.esc(lic.validUpto)}</div>
-        </div>
-
-        <div class="off-meta-item">
           <div class="off-meta-label">${MS.OFF_ICONS.cal} ${lang === "hi" ? "अंतिम अपडेट" : "Last Updated"}</div>
           <div class="off-meta-val">${MS.formatShortDate(store.lastChecked)}</div>
-        </div>
+        </div>`}
       </div>
     </div>
   `;
@@ -908,12 +905,14 @@ MS.renderOfficialContactSection = function (store, lang, includeBreadcrumb) {
           </div>
         </div>
 
-        <div style="display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:1.75rem;">
+        <div style="display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:1.5rem;">
           <a class="off-blue-btn" href="tel:${MS.esc(store.phone)}">${lang === "hi" ? "कॉल करें" : "Call Store"}</a>
           <a class="btn btn-whatsapp btn-sm" style="border-radius:8px; padding:0.6rem 1.15rem;" target="_blank" rel="noopener" href="https://wa.me/${MS.esc(store.whatsapp)}">${lang === "hi" ? "व्हाट्सएप" : "WhatsApp"}</a>
-          <a class="off-ghost-pill" style="border-radius:8px;" target="_blank" rel="noopener" href="${MS.esc(store.mapUrl)}">${lang === "hi" ? "गूगल मैप" : "Open in Maps"}</a>
-          <button type="button" class="off-ghost-pill" style="border-radius:8px;" id="saveContactBtn">${lang === "hi" ? "संपर्क सेव करें" : "Save Contact (.vcf)"}</button>
           <button type="button" class="off-ghost-pill" style="border-radius:8px;" data-go="poster">${lang === "hi" ? "QR पोस्टर प्रिंट करें" : "Print QR Poster"}</button>
+          ${includeBreadcrumb ? `
+            <a class="off-ghost-pill" style="border-radius:8px;" target="_blank" rel="noopener" href="${MS.esc(store.mapUrl)}">${lang === "hi" ? "गूगल मैप" : "Open in Maps"}</a>
+            <button type="button" class="off-ghost-pill" style="border-radius:8px;" id="saveContactBtn">${lang === "hi" ? "संपर्क सेव करें" : "Save Contact (.vcf)"}</button>
+          ` : ""}
         </div>
       </div>
     </section>
@@ -931,25 +930,20 @@ MS.renderOfficialHome = function (ctx) {
   return `
     ${store.noticeBanner ? `<div class="notice-bar">${MS.esc(store.noticeBanner)}</div>` : ""}
 
-    <!-- 2-Column Hero matching reference reel -->
+    <!-- Clean 2-Column Hero -->
     <section class="off-hero">
       <div class="off-hero-inner">
         <div>
-          <h1 class="off-hero-title">
-            ${lang === "hi"
-              ? "फार्मेसी लाइसेंस और पंजीकृत फार्मासिस्ट जानकारी"
-              : "Pharmacy License &amp; Registered Pharmacist Information"}
-          </h1>
+          <h1 class="off-hero-title">${MS.esc(storeName)}</h1>
           <p class="off-hero-sub">${MS.esc(subtitle)}</p>
 
-          <div class="off-search-label">${lang === "hi" ? "जांचें कि आपकी दवा स्टॉक में है या नहीं" : "Check if your medicine is in stock"}</div>
-          <div class="off-pill-search" id="heroSearchWrap">
+          <div class="off-pill-search" id="heroSearchWrap" style="margin-top:1.4rem;">
             <div class="off-pill-bar">
               <input
                 type="text"
                 id="heroSearchInput"
                 value="${MS.esc(ctx.searchQuery || "")}"
-                placeholder="${lang === "hi" ? "दवा का नाम लिखें..." : "Type a medicine name..."}"
+                placeholder="${lang === "hi" ? "दवा का नाम खोजें..." : "Search medicine name..."}"
                 autocomplete="off"
               />
               <button type="button" class="off-green-btn" id="heroSearchGo">
@@ -959,11 +953,7 @@ MS.renderOfficialHome = function (ctx) {
             <div class="search-dropdown" id="heroSearchDropdown" style="display:none;"></div>
           </div>
 
-          <div class="off-quick-pills">
-            <button type="button" class="off-ghost-pill" data-go="licence">${MS.OFF_ICONS.doc} ${lang === "hi" ? "लाइसेंस विवरण देखें" : "View License Details"}</button>
-            <button type="button" class="off-ghost-pill" data-go="pharmacists">${MS.OFF_ICONS.user} ${lang === "hi" ? "फार्मासिस्ट विवरण देखें" : "View Pharmacist Details"}</button>
-          </div>
-          <div class="off-updated-note">${lang === "hi" ? "जानकारी अंतिम बार अपडेट:" : "Information last updated on"} ${MS.formatShortDate(store.lastChecked)}</div>
+          <div class="off-updated-note" style="margin-top:0.85rem;">${lang === "hi" ? "अंतिम अपडेट:" : "Last updated"} ${MS.formatShortDate(store.lastChecked)}</div>
         </div>
 
         <!-- Signature Blue-Bordered Store License Card -->
@@ -1017,7 +1007,8 @@ MS.renderOfficialHome = function (ctx) {
           store.licence.form20,
           store.licence.licenceType || "Drugs & Cosmetic License (Form 20)",
           lang === "hi" ? "प्राथमिक फार्मेसी लाइसेंस" : "Primary Pharmacy License",
-          lang
+          lang,
+          true
         )}
         <button type="button" class="off-text-link" data-go="licence">
           ${lang === "hi" ? `सभी ${licCount} लाइसेंस रिकॉर्ड देखें` : `View all ${licCount} license records`} &rarr;

@@ -132,8 +132,8 @@
             </div>
             <nav class="official-nav">
               <button type="button" class="official-nav-link ${ui.view === "home" ? "active" : ""}" data-go="home">${state.lang === "hi" ? "होम" : "Home"}</button>
-              <button type="button" class="official-nav-link ${ui.view === "licence" ? "active" : ""}" data-go="licence">${state.lang === "hi" ? "लाइसेंस विवरण" : "License Details"}</button>
-              <button type="button" class="official-nav-link ${ui.view === "pharmacists" ? "active" : ""}" data-go="pharmacists">${state.lang === "hi" ? "पंजीकृत फार्मासिस्ट" : "Registered Pharmacists"}</button>
+              <button type="button" class="official-nav-link ${ui.view === "licence" ? "active" : ""}" data-go="licence">${state.lang === "hi" ? "लाइसेंस" : "License"}</button>
+              <button type="button" class="official-nav-link ${ui.view === "pharmacists" ? "active" : ""}" data-go="pharmacists">${state.lang === "hi" ? "फार्मासिस्ट" : "Pharmacists"}</button>
               <button type="button" class="official-nav-link ${ui.view === "stock" ? "active" : ""}" data-go="stock">${state.lang === "hi" ? "दवाइयां" : "Medicines"}</button>
               <button type="button" class="official-nav-link ${ui.view === "location" ? "active" : ""}" data-go="location">${state.lang === "hi" ? "संपर्क" : "Contact"}</button>
             </nav>
