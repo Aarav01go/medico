@@ -5,6 +5,7 @@
 
   const ui = {
     view: "home", // home | licence | pharmacists | stock | location | order | poster | list | admin
+    demoBarOpen: false,
     selectedCategory: "All",
     searchQuery: "",
     stockSearch: "",
@@ -50,6 +51,7 @@
   }
 
   function renderDemoBar() {
+    if (!ui.demoBarOpen) return "";
     const tx = t();
     return `
       <div class="demo-bar no-print">
@@ -79,9 +81,29 @@
               <button type="button" class="preset-btn ${state.activeStoreKey === "hospital" ? "active" : ""}" data-store="hospital">${tx.hospital}</button>
             </div>
             <button type="button" class="preset-btn ${ui.view === "admin" ? "active" : ""}" data-go="admin">${tx.ownerLogin}</button>
+            <button type="button" class="preset-btn" id="closeDemoBarBtn" title="Hide demo bar">&times;</button>
           </div>
         </div>
       </div>
+    `;
+  }
+
+  function renderDemoToggle() {
+    return `
+      <button
+        type="button"
+        class="demo-toggle-fab no-print ${ui.demoBarOpen ? "active" : ""}"
+        id="demoToggleBtn"
+        title="${ui.demoBarOpen ? "Hide theme bar" : "Theme / Demo options"}"
+        aria-label="Toggle demo bar"
+      >
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+          <circle cx="9" cy="6" r="2" fill="currentColor" stroke="none"/>
+          <circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/>
+          <circle cx="10" cy="18" r="2" fill="currentColor" stroke="none"/>
+        </svg>
+      </button>
     `;
   }
 
@@ -296,12 +318,29 @@
       <main>${mainHtml}</main>
       ${showChrome && ui.view !== "poster" && ui.view !== "list" ? renderFooter(store) : ""}
       ${renderBasketBar()}
+      ${renderDemoToggle()}
     `;
 
     bindEvents(store);
   }
 
   function bindEvents(store) {
+    // Demo bar tiny toggle button
+    const demoToggleBtn = document.getElementById("demoToggleBtn");
+    if (demoToggleBtn) {
+      demoToggleBtn.addEventListener("click", () => {
+        ui.demoBarOpen = !ui.demoBarOpen;
+        render();
+      });
+    }
+    const closeDemoBarBtn = document.getElementById("closeDemoBarBtn");
+    if (closeDemoBarBtn) {
+      closeDemoBarBtn.addEventListener("click", () => {
+        ui.demoBarOpen = false;
+        render();
+      });
+    }
+
     // Demo bar controls
     document.querySelectorAll("[data-design]").forEach((btn) => {
       btn.addEventListener("click", () => {
