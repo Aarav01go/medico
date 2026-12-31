@@ -1421,11 +1421,8 @@ tbody tr:last-child td { border-bottom: none; }
   align-items: center;
   gap: 1.5rem;
   overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
   max-width: 100%;
 }
-.official-nav::-webkit-scrollbar { display: none; }
 .official-nav-link {
   background: none;
   border: none;
